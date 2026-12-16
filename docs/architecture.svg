@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="625" height="822" viewBox="0 0 625 822" role="img" aria-labelledby="title description">
+  <title id="title">Video Moment Search · Architecture and data flow</title>
+  <desc id="description">Local video → FFmpeg timestamp sampling. FFmpeg timestamp sampling → Image encoder. Image encoder → Saved vectors + image paths + timestamps. Text query → Matching text encoder. Matching text encoder → Cosine ranking. Saved vectors + image paths + timestamps → Cosine ranking. Cosine ranking → Frame thumbnails and timestamps. Frame thumbnails and timestamps → Browser seeks local video.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+  </defs>
+  <rect x="1" y="1" width="623" height="820" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M136.5,68.26 C136.5,77.73 136.5,88.27 136.5,98.55" class="edge-bg"/><path d="M136.5,68.26 C136.5,77.73 136.5,88.27 136.5,98.55" class="edge"/><polygon class="arrow" points="140.11,98.54 136.5,108.84 132.9,98.54"/></g>
+    <g class="gray"><path d="M136.5,189.34 C136.5,199.06 136.5,209.65 136.5,219.81" class="edge-bg"/><path d="M136.5,189.34 C136.5,199.06 136.5,209.65 136.5,219.81" class="edge"/><polygon class="arrow" points="140.11,219.5 136.5,229.8 132.9,219.5"/></g>
+    <g class="gray"><path d="M136.5,302.26 C136.5,311.73 136.5,322.27 136.5,332.55" class="edge-bg"/><path d="M136.5,302.26 C136.5,311.73 136.5,322.27 136.5,332.55" class="edge"/><polygon class="arrow" points="140.11,332.54 136.5,342.84 132.9,332.54"/></g>
+    <g class="gray"><path d="M436.5,302.26 C436.5,312.99 436.5,325.1 436.5,336.64" class="edge-bg"/><path d="M436.5,302.26 C436.5,312.99 436.5,325.1 436.5,336.64" class="edge"/><polygon class="arrow" points="440.11,336.58 436.5,346.88 432.9,336.58"/></g>
+    <g class="gray"><path d="M393.11,419.26 C376.86,431.73 358.18,446.05 341.05,459.18" class="edge-bg"/><path d="M393.11,419.26 C376.86,431.73 358.18,446.05 341.05,459.18" class="edge"/><polygon class="arrow" points="343.54,461.81 333.17,465.22 339.15,456.09"/></g>
+    <g class="gray"><path d="M185.2,423.34 C200.21,434.84 216.82,447.58 232.18,459.36" class="edge-bg"/><path d="M185.2,423.34 C200.21,434.84 216.82,447.58 232.18,459.36" class="edge"/><polygon class="arrow" points="234,456.21 239.98,465.34 229.61,461.93"/></g>
+    <g class="gray"><path d="M286.5,536.26 C286.5,545.73 286.5,556.27 286.5,566.55" class="edge-bg"/><path d="M286.5,536.26 C286.5,545.73 286.5,556.27 286.5,566.55" class="edge"/><polygon class="arrow" points="290.11,566.54 286.5,576.84 282.9,566.54"/></g>
+    <g class="gray"><path d="M286.5,657.34 C286.5,667.06 286.5,677.65 286.5,687.81" class="edge-bg"/><path d="M286.5,657.34 C286.5,667.06 286.5,677.65 286.5,687.81" class="edge"/><polygon class="arrow" points="290.11,687.5 286.5,697.8 282.9,687.5"/></g>
+    <g class="ink"><rect class="node" x="49.5" y="0" width="174" height="68" rx="14"/><circle class="well" cx="80.5" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(67.3,20.8) scale(.55)"/><text x="157.5" y="40" class="main">Local video</text></g>
+    <g class="blue"><rect class="node" x="14.5" y="113" width="244" height="76" rx="14"/><circle class="well" cx="45.5" cy="151" r="20"/><use xlink:href="#i-clock" transform="translate(32.3,137.8) scale(.55)"/><text x="157.5" y="145.5" class="main">FFmpeg timestamp</text><text x="157.5" y="168.5" class="main">sampling</text></g>
+    <g class="violet"><rect class="node" x="33.5" y="234" width="206" height="68" rx="14"/><circle class="well" cx="64.5" cy="268" r="20"/><use xlink:href="#i-chip" transform="translate(51.3,254.8) scale(.55)"/><text x="157.5" y="274" class="main">Image encoder</text></g>
+    <g class="green"><rect class="node" x="0" y="347" width="273" height="76" rx="14"/><circle class="well" cx="31" cy="385" r="20"/><use xlink:href="#i-grid" transform="translate(17.8,371.8) scale(.55)"/><text x="157.5" y="379.5" class="main">Saved vectors + image</text><text x="157.5" y="402.5" class="main">paths + timestamps</text></g>
+    <g class="ink"><rect class="node" x="352.5" y="234" width="168" height="68" rx="14"/><circle class="well" cx="383.5" cy="268" r="20"/><use xlink:href="#i-search" transform="translate(370.3,254.8) scale(.55)"/><text x="457.5" y="274" class="main">Text query</text></g>
+    <g class="violet"><rect class="node" x="300" y="351" width="273" height="68" rx="14"/><circle class="well" cx="331" cy="385" r="20"/><use xlink:href="#i-chip" transform="translate(317.8,371.8) scale(.55)"/><text x="457.5" y="391" class="main">Matching text encoder</text></g>
+    <g class="green"><rect class="node" x="184" y="468" width="205" height="68" rx="14"/><circle class="well" cx="215" cy="502" r="20"/><use xlink:href="#i-rank" transform="translate(201.8,488.8) scale(.55)"/><text x="307.5" y="508" class="main">Cosine ranking</text></g>
+    <g class="blue"><rect class="node" x="151.5" y="581" width="270" height="76" rx="14"/><circle class="well" cx="182.5" cy="619" r="20"/><use xlink:href="#i-clock" transform="translate(169.3,605.8) scale(.55)"/><text x="307.5" y="613.5" class="main">Frame thumbnails and</text><text x="307.5" y="636.5" class="main">timestamps</text></g>
+    <g class="ink"><rect class="node" x="138" y="702" width="297" height="68" rx="14"/><circle class="well" cx="169" cy="736" r="20"/><use xlink:href="#i-eye" transform="translate(155.8,722.8) scale(.55)"/><text x="307.5" y="742" class="main">Browser seeks local video</text></g>
+  </g>
+</svg>

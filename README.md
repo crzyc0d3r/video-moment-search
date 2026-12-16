@@ -1,6 +1,6 @@
 # Video Moment Search
 
-Search local video frames with a text query and jump to the matching timestamps in a browser player. A video is sampled once, image vectors are saved alongside timestamps, and later queries compare their vectors against that index. Frame images and the source video remain local.
+Search local video frames with a text query and jump to the matching timestamps in a browser player. The indexer samples each video once and stores an image vector and timestamp per frame. Later searches compare the query vector with this saved index. Frame images and the source video remain local.
 
 The optional semantic encoder is [EmbeddingGemma 2](https://ai.google.dev/gemma/docs/embeddinggemma/model_card_2), using its actual vision path and text backbone. A separate, clearly labelled color fixture runs without downloading a model: it measures RGB pixels and recognizes only the words red, green and blue. Fixture results exercise file, vector, timestamp and player plumbing; they do not establish semantic retrieval quality.
 
@@ -40,17 +40,7 @@ The encoder loads `google/embeddinggemma-2` on CPU in float32, disables its unus
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    V[Local video] --> F[FFmpeg timestamp sampling]
-    F --> I[Image encoder]
-    I --> S[Saved vectors + image paths + timestamps]
-    Q[Text query] --> E[Matching text encoder]
-    E --> C[Cosine ranking]
-    S --> C
-    C --> R[Frame thumbnails and timestamps]
-    R --> P[Browser seeks local video]
-```
+![Video Moment Search · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
